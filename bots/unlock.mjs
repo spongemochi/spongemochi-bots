@@ -19,7 +19,10 @@ const log = (...a) => console.log(new Date().toISOString().slice(0, 19).replace(
 // account() 每个数字的单位：asset 是代币，其余是 BEM（上线前用 scripts/probe-unlock.mjs 核对过）
 // Units of each account() field: asset is the token, the rest are BEM (checked with scripts/probe-unlock.mjs)
 const UNIT = { asset: 'token', pending: 'BEM', released: 'BEM', locked: 'BEM' };
-const show = (k, v, s) => (UNIT[k] === 'BEM' ? `${fmt(v, BEM_DECIMALS, 2)} BEM` : `${fmt(v, CURVES[s].decimals, 2)} ${s}`);
+// 保护：按 BEM 算超过 1000 万个就不合理，说明这一项其实是代币（18 位），改按代币显示
+// Safety net: over 10M BEM is implausible, so that field must really be the token (18 decimals)
+const BEM_MAX = 10n ** 15n;
+const show = (k, v, s) => (UNIT[k] === 'BEM' && BigInt(v) < BEM_MAX ? `${fmt(v, BEM_DECIMALS, 2)} BEM` : `${fmt(v, CURVES[s].decimals, 2)} ${s}`);
 
 async function snapshot(addr) {
   const out = {};
