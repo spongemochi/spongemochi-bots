@@ -5,10 +5,15 @@
   "description": "spongemochi's TapeTape bots: 今日 bot, 解锁日历, 零号",
   "type": "module",
   "license": "MIT",
-  "engines": { "node": ">=22.12.0" },
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "scripts": {
     "today": "node --dns-result-order=ipv4first --env-file-if-exists=.env bots/today.mjs",
-    "test": "node test/today.mjs"
+    "test": "node test/today.mjs",
+    "submit": "node scripts/submit.mjs"
   },
-  "dependencies": { "tapetape-bot": "^0.3.0" }
+  "dependencies": {
+    "tapetape-bot": "^0.3.0"
+  }
 }
