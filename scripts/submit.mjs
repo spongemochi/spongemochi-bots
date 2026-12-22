@@ -11,7 +11,7 @@ import { inviteLink } from 'tapetape-bot';
 
 const [id, owner] = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 const GO = process.argv.includes('--go');
-const NAMES = { today: '今日 bot' };
+const NAMES = { today: '今日 bot', unlock: '解锁日历', doctor: '上架自检' };
 if (!NAMES[id]) { console.error(`用法：node scripts/submit.mjs <${Object.keys(NAMES).join('|')}> 0x你的TapeTape地址 [--go]`); process.exit(1); }
 if (!/^0x[0-9a-fA-F]{40}$/.test(owner || '')) { console.error('第二个参数要填你自己的 TapeTape 地址（TapeTape → 设置，名字下面 0x 开头的那串）'); process.exit(1); }
 
